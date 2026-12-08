@@ -107,6 +107,8 @@ export function AdminInbox({ username, onLogout }: AdminInboxProps) {
         item.travellers,
         item.dates,
         item.details,
+        item.college,
+        item.collegeId,
         item.page,
         item.source,
       ]
@@ -223,6 +225,11 @@ export function AdminInbox({ username, onLogout }: AdminInboxProps) {
                   <p className="text-xs font-semibold uppercase tracking-wide text-forest">
                     {item.source || "Enquiry form"}
                   </p>
+                  {item.tracksCollegeId && item.travellers === "Student" && !item.collegeId?.trim() ? (
+                    <p className="text-xs font-semibold text-red-700">
+                      College ID not provided — mandatory for the student rate
+                    </p>
+                  ) : null}
                 </button>
                 {open ? (
                   <dl className="grid gap-3 border-t border-line px-4 py-4 text-sm sm:grid-cols-2 sm:px-5">
@@ -246,6 +253,32 @@ export function AdminInbox({ username, onLogout }: AdminInboxProps) {
                       <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Dates</dt>
                       <dd className="mt-1">{show(item.dates)}</dd>
                     </div>
+                    {item.tracksCollegeId ? (
+                      <>
+                        <div>
+                          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">College</dt>
+                          <dd className="mt-1">
+                            {item.travellers === "Student" ? show(item.college ?? "") : "Not required"}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="text-xs font-semibold uppercase tracking-wide text-muted">College ID</dt>
+                          <dd
+                            className={`mt-1${
+                              item.travellers === "Student" && !item.collegeId?.trim()
+                                ? " font-semibold text-red-700"
+                                : ""
+                            }`}
+                          >
+                            {item.travellers === "Student"
+                              ? item.collegeId?.trim()
+                                ? item.collegeId
+                                : "Not provided — mandatory and required for the student rate"
+                              : "Not required"}
+                          </dd>
+                        </div>
+                      </>
+                    ) : null}
                     <div className="sm:col-span-2">
                       <dt className="text-xs font-semibold uppercase tracking-wide text-muted">Trip details</dt>
                       <dd className="mt-1 whitespace-pre-wrap leading-relaxed">{item.details}</dd>

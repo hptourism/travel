@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { TrackLink } from "@/components/analytics/TrackLink";
+import { newYearManaliOffer } from "@/data/offers";
 import { packageOptions } from "@/data/packages";
 import { suppressEnquiryAutoPopup } from "@/lib/enquiry-auto-popup";
 import { gtmEvents, trackGtmEvent } from "@/lib/gtm";
@@ -23,6 +24,11 @@ type EnquiryFormProps = {
   cancelAutoPopupOnInteract?: boolean;
 };
 
+const enquiryPackages = [
+  ...packageOptions,
+  { slug: newYearManaliOffer.slug, title: newYearManaliOffer.title },
+];
+
 const fieldClass =
   "w-full min-w-0 rounded-xl border border-line bg-white px-2.5 py-2.5 text-base text-ink outline-none ring-forest/30 placeholder:text-muted/70 focus:ring-2 sm:px-3.5 sm:py-3";
 const labelClass =
@@ -41,7 +47,7 @@ function EnquiryFormFields({
   const params = useSearchParams();
   const preset = defaultPackage || params.get("package") || "";
   const presetTitle =
-    packageOptions.find((item) => item.slug === preset || item.title === preset)
+    enquiryPackages.find((item) => item.slug === preset || item.title === preset)
       ?.title ?? "";
   const [packageName, setPackageName] = useState(presetTitle);
   const [seenPreset, setSeenPreset] = useState(presetTitle);
@@ -209,7 +215,7 @@ function EnquiryFormFields({
                 <option value="" disabled>
                   Select a package
                 </option>
-                {packageOptions.map((item) => (
+                {enquiryPackages.map((item) => (
                   <option key={item.slug} value={item.title}>
                     {item.title}
                   </option>

@@ -52,6 +52,9 @@ export async function listEnquiries(): Promise<EnquiryView[]> {
     details: doc.details,
     page: doc.page,
     source: doc.source,
+    college: doc.college ?? "",
+    collegeId: doc.collegeId ?? "",
+    tracksCollegeId: Object.hasOwn(doc, "collegeId"),
     createdAt: doc.createdAt.toISOString(),
   }));
 }

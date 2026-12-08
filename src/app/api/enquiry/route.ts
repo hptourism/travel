@@ -48,6 +48,10 @@ export async function POST(request: Request) {
   const details = clean(body.details, 800);
   const page = clean(body.page, 200);
   const source = clean(body.source, 160);
+  const collegeProvided = Object.hasOwn(body, "college");
+  const collegeIdProvided = Object.hasOwn(body, "collegeId");
+  const college = collegeProvided ? clean(body.college, 120) : undefined;
+  const collegeId = collegeIdProvided ? clean(body.collegeId, 80) : undefined;
   const phoneDigits = digits(phone);
 
   if (name.length < 2) {
@@ -118,6 +122,8 @@ export async function POST(request: Request) {
     details,
     page,
     source,
+    ...(collegeProvided ? { college } : {}),
+    ...(collegeIdProvided ? { collegeId } : {}),
   };
 
   after(async () => {

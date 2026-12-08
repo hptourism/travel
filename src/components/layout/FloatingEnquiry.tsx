@@ -3,12 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEnquiryModal } from "@/components/forms/EnquiryModal";
 import { IconMessage } from "@/components/ui/Icons";
+import { newYearManaliOffer } from "@/data/offers";
 import { packages } from "@/data/packages";
 
 export function FloatingEnquiry() {
   const { openEnquiry } = useEnquiryModal();
   const pathname = usePathname();
-  const packageSlug = packages.find((item) => pathname === `/packages/${item.slug}`)?.slug;
+  const packageSlug =
+    packages.find((item) => pathname === `/packages/${item.slug}`)?.slug ??
+    (pathname === `/packages/${newYearManaliOffer.slug}` ? newYearManaliOffer.slug : undefined);
 
   return (
     <button

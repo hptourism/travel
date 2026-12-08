@@ -9,9 +9,12 @@ export type EnquiryInput = {
   details: string;
   page: string;
   source: string;
+  college?: string;
+  collegeId?: string;
 };
 
 export type EnquiryView = EnquiryInput & {
   id: string;
   createdAt: string;
+  tracksCollegeId: boolean;
 };
