@@ -1,17 +1,15 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { TrackLink } from "@/components/analytics/TrackLink";
 import type { GroupOffer } from "@/data/offers";
 import { gtmEvents, trackGtmEvent } from "@/lib/gtm";
 import { formatInr } from "@/lib/format";
-import { site, whatsappLink } from "@/lib/site";
-import { buttonClass } from "@/lib/styles";
+import { site } from "@/lib/site";
 
 const fieldClass =
-  "w-full min-w-0 rounded-xl border border-line bg-white px-2.5 py-2.5 text-base text-ink outline-none ring-forest/30 placeholder:text-muted/70 focus:ring-2 sm:px-3.5 sm:py-3";
+  "w-full min-w-0 rounded-xl border border-[#d7e5dc] bg-white px-4 py-3.5 text-[15px] leading-normal text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15";
 const labelClass =
-  "mb-1 block text-[10px] font-semibold uppercase tracking-wide text-muted sm:mb-1.5 sm:text-xs";
+  "mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#62786e]";
 
 export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
   const [travellerType, setTravellerType] = useState("");
@@ -22,9 +20,6 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
   const isNonStudent = travellerType === "non-student";
   const studentPrice = offer.prices.find((price) => price.id === "student");
   const nonStudentPrice = offer.prices.find((price) => price.id === "general");
-  const whatsapp = whatsappLink(
-    `Hello, I would like to book ${offer.title} (${offer.dates}).`,
-  );
 
   function resetForm() {
     setTravellerType("");
@@ -122,9 +117,11 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
   }
 
   return (
-    <div className="relative rounded-3xl border border-white/60 bg-paper p-5 text-ink shadow-[0_20px_60px_rgba(0,20,12,0.18)] sm:p-6">
-      <h2 className="font-serif text-3xl tracking-tight text-pine">Plan your New Year trip</h2>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
+    <div className="relative rounded-[28px] border border-[#e6efe9] bg-paper px-5 py-6 text-ink shadow-[0_18px_50px_rgba(20,38,30,0.08)] sm:px-8 sm:py-8">
+      <h2 className="font-serif text-[1.85rem] leading-[1.15] tracking-tight text-pine sm:text-[2.05rem]">
+        Plan your New Year trip
+      </h2>
+      <p className="mt-3 text-[15px] leading-relaxed text-[#5d7268]">
         Send your requirement for {offer.dates}. College ID is mandatory for the student rate.
       </p>
 
@@ -137,18 +134,22 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
               ? " College ID is mandatory and required for the student rate. Share it when we call so that rate can be confirmed."
               : ""}
           </p>
-          <button type="button" className={buttonClass("primary", "mt-4")} onClick={resetForm}>
+          <button
+            type="button"
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-forest px-4 py-3 text-sm font-semibold text-white transition hover:bg-pine"
+            onClick={resetForm}
+          >
             Send another enquiry
           </button>
         </div>
       ) : (
-        <form className="mt-5" onSubmit={onSubmit}>
+        <form className="mt-6" onSubmit={onSubmit}>
           <div className="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
             <label htmlFor="offer-company">Company</label>
             <input id="offer-company" name="company" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="grid grid-cols-2 gap-x-3 gap-y-4">
             <label className="block min-w-0 text-sm">
               <span className={labelClass}>Your name</span>
               <input name="name" required autoComplete="name" placeholder="Your name" className={fieldClass} />
@@ -166,22 +167,44 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
             </label>
             <label className="col-span-2 block text-sm">
               <span className={labelClass}>Student or non-student</span>
-              <select
-                name="travellerType"
-                required
-                value={travellerType}
-                onChange={(event) => {
-                  setTravellerType(event.target.value);
-                  setError("");
-                }}
-                className={fieldClass}
-              >
-                <option value="" disabled>
-                  Select
-                </option>
-                <option value="student">Student</option>
-                <option value="non-student">Non-student</option>
-              </select>
+              <span className="relative block">
+                <select
+                  name="travellerType"
+                  required
+                  value={travellerType}
+                  onChange={(event) => {
+                    setTravellerType(event.target.value);
+                    setError("");
+                  }}
+                  className={`${fieldClass} appearance-none pr-11 ${
+                    travellerType ? "text-ink" : "text-[#93a59c]"
+                  }`}
+                >
+                  <option value="" disabled>
+                    Select
+                  </option>
+                  <option value="student" className="text-ink">
+                    Student
+                  </option>
+                  <option value="non-student" className="text-ink">
+                    Non-student
+                  </option>
+                </select>
+                <svg
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-pine"
+                >
+                  <path
+                    d="M5.5 7.5 10 12l4.5-4.5"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
             </label>
 
             {isStudent ? (
@@ -222,7 +245,7 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
                 name="message"
                 maxLength={400}
                 placeholder="Hotel preference, nights, and anything we should know."
-                className={`${fieldClass} min-h-28 resize-y`}
+                className={`${fieldClass} min-h-36 resize-y`}
               />
             </label>
           </div>
@@ -243,28 +266,15 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
             </p>
           ) : null}
 
-          <button type="submit" disabled={status === "sending"} className={buttonClass("primary", "mt-4 w-full")}>
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-forest px-4 py-3.5 text-[15px] font-semibold text-white transition hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60"
+          >
             {status === "sending" ? "Sending..." : "Send enquiry"}
           </button>
-          <p className="mt-3 text-xs leading-relaxed text-muted">
+          <p className="mt-3 text-xs leading-relaxed text-[#6d8278]">
             Your details are used only to reply to this enquiry.
-            {whatsapp ? (
-              <>
-                {" "}
-                Prefer chat?{" "}
-                <TrackLink
-                  className="font-semibold text-forest underline"
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  trackEvent="whatsapp_click"
-                  trackLocation="offer_form"
-                >
-                  Message us on WhatsApp
-                </TrackLink>
-                .
-              </>
-            ) : null}
           </p>
         </form>
       )}

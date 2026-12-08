@@ -127,8 +127,8 @@ export default function NewYearManaliPage() {
         </div>
       </section>
 
-      <section id="book" className="scroll-mt-24 pb-16 sm:pb-20">
-        <div className={`${container} max-w-xl`}>
+      <section id="book" className="scroll-mt-24 bg-cream pb-16 pt-2 sm:pb-24">
+        <div className="mx-auto w-full max-w-[34rem] px-4 sm:px-6">
           <OfferEnquiryForm offer={offer} />
         </div>
       </section>
