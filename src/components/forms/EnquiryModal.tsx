@@ -179,7 +179,7 @@ export function EnquiryModalProvider({ children }: { children: ReactNode }) {
               >
                 <IconClose className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
-              <div className="max-h-[calc(100dvh-env(safe-area-inset-bottom)-0.75rem)] overflow-y-auto overscroll-contain rounded-[22px] sm:max-h-[min(92vh,780px)] sm:rounded-[28px]">
+              <div className="enquiry-modal__scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden max-h-[calc(100dvh-env(safe-area-inset-bottom)-0.75rem)] overflow-y-auto overscroll-contain rounded-[22px] sm:max-h-[min(92vh,780px)] sm:rounded-[28px]">
                 <OfferEnquiryForm
                   key={`${source}-new-year`}
                   offer={newYearManaliOffer}
@@ -213,7 +213,7 @@ export function EnquiryModalProvider({ children }: { children: ReactNode }) {
                   <IconClose className="h-5 w-5" />
                 </button>
               </div>
-              <div className="overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
+              <div className="enquiry-modal__scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden overflow-y-auto px-5 py-4 sm:px-6 sm:py-5">
                 <EnquiryForm
                   key={`${packageSlug || "general"}-${source}`}
                   surface="plain"

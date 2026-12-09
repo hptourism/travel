@@ -98,6 +98,18 @@ textarea:focus-visible {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
+/* Keep the sheet scrollable, without a visible scrollbar on desktop or mobile. */
+.enquiry-modal__scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.enquiry-modal__scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .enquiry-modal__backdrop,
   .enquiry-modal__panel {
