@@ -2,20 +2,44 @@
 
 import { FormEvent, useState } from "react";
 import type { GroupOffer } from "@/data/offers";
+import { suppressEnquiryAutoPopup } from "@/lib/enquiry-auto-popup";
 import { gtmEvents, trackGtmEvent } from "@/lib/gtm";
 import { formatInr } from "@/lib/format";
 import { site } from "@/lib/site";
 
 const fieldClass =
   "w-full min-w-0 rounded-xl border border-[#d7e5dc] bg-white px-4 py-3.5 text-[15px] leading-normal text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15";
+const heroFieldClass =
+  "w-full min-w-0 rounded-lg border border-[#d7e5dc] bg-white px-3 py-2 text-sm leading-snug text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15";
 const labelClass =
   "mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#62786e]";
+const heroLabelClass =
+  "mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#62786e]";
 
-export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
+function hasTwoWords(value: string) {
+  return value.trim().split(/\s+/).filter(Boolean).length >= 2;
+}
+
+export function OfferEnquiryForm({
+  offer,
+  titleId,
+  cancelAutoPopupOnTwoWords = false,
+  placement = "card",
+}: {
+  offer: GroupOffer;
+  titleId?: string;
+  /** After two words in a field, the delayed enquiry popup stays closed. */
+  cancelAutoPopupOnTwoWords?: boolean;
+  /** `hero` sits in the dark offer banner; `card` is the enquiry dialog. */
+  placement?: "card" | "hero";
+}) {
   const [travellerType, setTravellerType] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [error, setError] = useState("");
   const [sentWithoutCollegeId, setSentWithoutCollegeId] = useState(false);
+  const isHero = placement === "hero";
+  const inputClass = isHero ? heroFieldClass : fieldClass;
+  const fieldLabelClass = isHero ? heroLabelClass : labelClass;
   const isStudent = travellerType === "student";
   const isNonStudent = travellerType === "non-student";
   const studentPrice = offer.prices.find((price) => price.id === "student");
@@ -116,12 +140,35 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
     }
   }
 
+  function onFieldInput(event: FormEvent<HTMLDivElement>) {
+    if (!cancelAutoPopupOnTwoWords) return;
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || target.name === "company") return;
+    if (hasTwoWords(target.value)) suppressEnquiryAutoPopup();
+  }
+
   return (
-    <div className="relative rounded-[28px] border border-[#e6efe9] bg-paper px-5 py-6 text-ink shadow-[0_18px_50px_rgba(20,38,30,0.08)] sm:px-8 sm:py-8">
-      <h2 className="font-serif text-[1.85rem] leading-[1.15] tracking-tight text-pine sm:text-[2.05rem]">
+    <div
+      className={
+        isHero
+          ? "relative rounded-[22px] border border-white/80 bg-paper px-4 py-3.5 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:px-5 sm:py-4"
+          : "relative rounded-[28px] border border-[#e6efe9] bg-paper px-4 py-4 text-ink shadow-[0_18px_50px_rgba(20,38,30,0.08)] sm:px-8 sm:py-8"
+      }
+      onInputCapture={cancelAutoPopupOnTwoWords ? onFieldInput : undefined}
+    >
+      <h2
+        id={titleId}
+        className={
+          isHero
+            ? "font-serif text-2xl leading-tight tracking-tight text-pine"
+            : `font-serif text-[1.65rem] leading-[1.15] tracking-tight text-pine sm:text-[2.05rem] ${
+                titleId ? "pr-12" : ""
+              }`
+        }
+      >
         Plan your New Year trip
       </h2>
-      <p className="mt-3 text-[15px] leading-relaxed text-[#5d7268]">
+      <p className={isHero ? "mt-1 text-[13px] leading-snug text-[#5d7268]" : "mt-2 text-sm leading-snug text-[#5d7268] sm:mt-3 sm:text-[15px] sm:leading-relaxed"}>
         Send your requirement for {offer.dates}. College ID is mandatory for the student rate.
       </p>
 
@@ -143,30 +190,30 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
           </button>
         </div>
       ) : (
-        <form className="mt-6" onSubmit={onSubmit}>
+        <form className={isHero ? "mt-3" : "mt-4 sm:mt-6"} onSubmit={onSubmit}>
           <div className="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
             <label htmlFor="offer-company">Company</label>
             <input id="offer-company" name="company" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+          <div className={isHero ? "grid grid-cols-2 gap-x-2.5 gap-y-2" : "grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-y-4"}>
             <label className="block min-w-0 text-sm">
-              <span className={labelClass}>Your name</span>
-              <input name="name" required autoComplete="name" placeholder="Your name" className={fieldClass} />
+              <span className={fieldLabelClass}>Your name</span>
+              <input name="name" required autoComplete="name" placeholder="Your name" className={inputClass} />
             </label>
             <label className="block min-w-0 text-sm">
-              <span className={labelClass}>Phone</span>
+              <span className={fieldLabelClass}>Phone</span>
               <input
                 name="phone"
                 required
                 inputMode="tel"
                 autoComplete="tel"
                 placeholder="Mobile number"
-                className={fieldClass}
+                className={inputClass}
               />
             </label>
             <label className="col-span-2 block text-sm">
-              <span className={labelClass}>Student or non-student</span>
+              <span className={fieldLabelClass}>Student or non-student</span>
               <span className="relative block">
                 <select
                   name="travellerType"
@@ -176,7 +223,7 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
                     setTravellerType(event.target.value);
                     setError("");
                   }}
-                  className={`${fieldClass} appearance-none pr-11 ${
+                  className={`${inputClass} appearance-none pr-10 ${
                     travellerType ? "text-ink" : "text-[#93a59c]"
                   }`}
                 >
@@ -210,15 +257,15 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
             {isStudent ? (
               <>
                 <label className="block min-w-0 text-sm">
-                  <span className={labelClass}>College name</span>
-                  <input name="college" required placeholder="College name" className={fieldClass} />
+                  <span className={fieldLabelClass}>College name</span>
+                  <input name="college" required placeholder="College name" className={inputClass} />
                 </label>
                 <label className="block min-w-0 text-sm">
-                  <span className={labelClass}>College ID (mandatory)</span>
+                  <span className={fieldLabelClass}>College ID (mandatory)</span>
                   <input
                     name="collegeId"
                     placeholder="ID for each student"
-                    className={fieldClass}
+                    className={inputClass}
                   />
                 </label>
                 {studentPrice ? (
@@ -240,12 +287,13 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
             ) : null}
 
             <label className="col-span-2 block text-sm">
-              <span className={labelClass}>Trip details (optional)</span>
+              <span className={fieldLabelClass}>Trip details (optional)</span>
               <textarea
                 name="message"
+                rows={isHero ? 2 : 4}
                 maxLength={400}
                 placeholder="Hotel preference, nights, and anything we should know."
-                className={`${fieldClass} min-h-36 resize-y`}
+                className={`${inputClass} ${isHero ? "min-h-14 resize-none" : "min-h-20 resize-y sm:min-h-36"}`}
               />
             </label>
           </div>
@@ -269,11 +317,13 @@ export function OfferEnquiryForm({ offer }: { offer: GroupOffer }) {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-forest px-4 py-3.5 text-[15px] font-semibold text-white transition hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60"
+            className={`inline-flex w-full items-center justify-center bg-forest font-semibold text-white transition hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60 ${
+              isHero ? "mt-3 rounded-lg px-3 py-2.5 text-sm" : "mt-4 rounded-xl px-4 py-3 text-[15px] sm:mt-5 sm:py-3.5"
+            }`}
           >
             {status === "sending" ? "Sending..." : "Send enquiry"}
           </button>
-          <p className="mt-3 text-xs leading-relaxed text-[#6d8278]">
+          <p className={isHero ? "mt-1.5 text-[11px] leading-snug text-[#6d8278]" : "mt-2 text-xs leading-snug text-[#6d8278] sm:mt-3 sm:leading-relaxed"}>
             Your details are used only to reply to this enquiry.
           </p>
         </form>

@@ -17,24 +17,31 @@ export default function NewYearManaliPage() {
   return (
     <>
       <section className="bg-pine text-white">
-        <div className={`${container} py-14 sm:py-20`}>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
-            {offer.eyebrow} · {offer.vehicle}
-          </p>
-          <h1 className="mt-3 max-w-3xl font-serif text-4xl tracking-tight sm:text-5xl">
-            {offer.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">{offer.description}</p>
-          <div className="mt-6 flex flex-wrap gap-2 text-sm">
-            <span className="rounded-full bg-white/10 px-3 py-1.5">{offer.dates}</span>
-            <span className="rounded-full bg-white/10 px-3 py-1.5">{offer.pickup}</span>
-            <span className="rounded-full bg-gold px-3 py-1.5 font-semibold text-ink">
-              College ID mandatory for students
-            </span>
+        <div
+          className={`${container} grid items-center gap-6 py-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_minmax(20rem,26rem)] lg:gap-10 lg:py-10`}
+        >
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
+              {offer.eyebrow} · {offer.vehicle}
+            </p>
+            <h1 className="mt-3 max-w-xl font-serif text-4xl tracking-tight sm:text-5xl">
+              {offer.title}
+            </h1>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75">{offer.description}</p>
+            <div className="mt-6 flex flex-wrap gap-2 text-sm">
+              <span className="rounded-full bg-white/10 px-3 py-1.5">{offer.dates}</span>
+              <span className="rounded-full bg-white/10 px-3 py-1.5">{offer.pickup}</span>
+              <span className="rounded-full bg-gold px-3 py-1.5 font-semibold text-ink">
+                College ID mandatory for students
+              </span>
+            </div>
+            <Link href="#book" className={buttonClass("gold", "mt-6 lg:hidden")}>
+              Book this departure
+            </Link>
           </div>
-          <Link href="#book" className={buttonClass("gold", "mt-6")}>
-            Book this departure
-          </Link>
+          <div id="book" className="scroll-mt-32 mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
+            <OfferEnquiryForm offer={offer} placement="hero" cancelAutoPopupOnTwoWords />
+          </div>
         </div>
       </section>
 
@@ -124,12 +131,6 @@ export default function NewYearManaliPage() {
               </Link>
             </aside>
           </div>
-        </div>
-      </section>
-
-      <section id="book" className="scroll-mt-24 bg-cream pb-16 pt-2 sm:pb-24">
-        <div className="mx-auto w-full max-w-[34rem] px-4 sm:px-6">
-          <OfferEnquiryForm offer={offer} />
         </div>
       </section>
     </>
