@@ -175,11 +175,11 @@ export function EnquiryModalProvider({ children }: { children: ReactNode }) {
                 type="button"
                 onClick={closeEnquiry}
                 aria-label="Close"
-                className="absolute top-6 right-6 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-pine shadow-sm transition hover:bg-mint sm:top-5 sm:right-5"
+                className="absolute top-2.5 right-6 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-white text-pine shadow-sm transition hover:bg-mint sm:top-5 sm:right-5 sm:h-10 sm:w-10"
               >
-                <IconClose className="h-5 w-5" />
+                <IconClose className="h-4 w-4 sm:h-5 sm:w-5" />
               </button>
-              <div className="max-h-[calc(100dvh-env(safe-area-inset-bottom)-0.75rem)] overflow-y-auto overscroll-contain rounded-[28px] sm:max-h-[min(92vh,780px)]">
+              <div className="max-h-[calc(100dvh-env(safe-area-inset-bottom)-0.75rem)] overflow-y-auto overscroll-contain rounded-[22px] sm:max-h-[min(92vh,780px)] sm:rounded-[28px]">
                 <OfferEnquiryForm
                   key={`${source}-new-year`}
                   offer={newYearManaliOffer}

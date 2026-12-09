@@ -8,11 +8,11 @@ import { formatInr } from "@/lib/format";
 import { site } from "@/lib/site";
 
 const fieldClass =
-  "w-full min-w-0 rounded-xl border border-[#d7e5dc] bg-white px-4 py-3.5 text-[15px] leading-normal text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15";
+  "w-full min-w-0 rounded-lg border border-[#d7e5dc] bg-white px-3 py-2 text-sm leading-snug text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15 sm:rounded-xl sm:px-4 sm:py-3.5 sm:text-[15px] sm:leading-normal";
 const heroFieldClass =
   "w-full min-w-0 rounded-lg border border-[#d7e5dc] bg-white px-3 py-2 text-sm leading-snug text-ink outline-none transition placeholder:text-[#93a59c] focus:border-forest focus:ring-2 focus:ring-forest/15";
 const labelClass =
-  "mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#62786e]";
+  "mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#62786e] sm:mb-2 sm:text-[11px] sm:tracking-[0.14em]";
 const heroLabelClass =
   "mb-1 block text-[10px] font-semibold uppercase tracking-[0.12em] text-[#62786e]";
 
@@ -152,7 +152,7 @@ export function OfferEnquiryForm({
       className={
         isHero
           ? "relative rounded-[22px] border border-white/80 bg-paper px-4 py-3.5 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.28)] sm:px-5 sm:py-4"
-          : "relative rounded-[28px] border border-[#e6efe9] bg-paper px-4 py-4 text-ink shadow-[0_18px_50px_rgba(20,38,30,0.08)] sm:px-8 sm:py-8"
+          : "relative rounded-[22px] border border-[#e6efe9] bg-paper px-3.5 py-3 text-ink shadow-[0_18px_50px_rgba(20,38,30,0.08)] sm:rounded-[28px] sm:px-8 sm:py-8"
       }
       onInputCapture={cancelAutoPopupOnTwoWords ? onFieldInput : undefined}
     >
@@ -161,14 +161,14 @@ export function OfferEnquiryForm({
         className={
           isHero
             ? "font-serif text-2xl leading-tight tracking-tight text-pine"
-            : `font-serif text-[1.65rem] leading-[1.15] tracking-tight text-pine sm:text-[2.05rem] ${
-                titleId ? "pr-12" : ""
+            : `font-serif text-[1.35rem] leading-tight tracking-tight text-pine sm:text-[2.05rem] sm:leading-[1.15] ${
+                titleId ? "pr-10 sm:pr-12" : ""
               }`
         }
       >
         Plan your New Year trip
       </h2>
-      <p className={isHero ? "mt-1 text-[13px] leading-snug text-[#5d7268]" : "mt-2 text-sm leading-snug text-[#5d7268] sm:mt-3 sm:text-[15px] sm:leading-relaxed"}>
+      <p className={isHero ? "mt-1 text-[13px] leading-snug text-[#5d7268]" : "mt-1 text-[13px] leading-snug text-[#5d7268] sm:mt-3 sm:text-[15px] sm:leading-relaxed"}>
         Send your requirement for {offer.dates}. College ID is mandatory for the student rate.
       </p>
 
@@ -190,13 +190,13 @@ export function OfferEnquiryForm({
           </button>
         </div>
       ) : (
-        <form className={isHero ? "mt-3" : "mt-4 sm:mt-6"} onSubmit={onSubmit}>
+        <form className={isHero ? "mt-3" : "mt-2.5 sm:mt-6"} onSubmit={onSubmit}>
           <div className="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true">
             <label htmlFor="offer-company">Company</label>
             <input id="offer-company" name="company" tabIndex={-1} autoComplete="off" />
           </div>
 
-          <div className={isHero ? "grid grid-cols-2 gap-x-2.5 gap-y-2" : "grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-y-4"}>
+          <div className={isHero ? "grid grid-cols-2 gap-x-2.5 gap-y-2" : "grid grid-cols-2 gap-x-2.5 gap-y-2 sm:gap-x-3 sm:gap-y-4"}>
             <label className="block min-w-0 text-sm">
               <span className={fieldLabelClass}>Your name</span>
               <input name="name" required autoComplete="name" placeholder="Your name" className={inputClass} />
@@ -240,7 +240,7 @@ export function OfferEnquiryForm({
                 <svg
                   viewBox="0 0 20 20"
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 right-4 h-4 w-4 -translate-y-1/2 text-pine"
+                  className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-pine sm:right-4"
                 >
                   <path
                     d="M5.5 7.5 10 12l4.5-4.5"
@@ -269,7 +269,7 @@ export function OfferEnquiryForm({
                   />
                 </label>
                 {studentPrice ? (
-                  <p className="col-span-2 text-xs leading-relaxed text-pine">
+                  <p className="col-span-2 text-[11px] leading-snug text-pine sm:text-xs sm:leading-relaxed">
                     <span className="text-muted line-through">{formatInr(studentPrice.regular)}</span>{" "}
                     <span className="text-sm font-semibold text-forest">{formatInr(studentPrice.offer)}</span>{" "}
                     per student. College ID is mandatory and required for this rate.
@@ -279,7 +279,7 @@ export function OfferEnquiryForm({
             ) : null}
 
             {isNonStudent && nonStudentPrice ? (
-              <p className="col-span-2 text-xs leading-relaxed text-pine">
+              <p className="col-span-2 text-[11px] leading-snug text-pine sm:text-xs sm:leading-relaxed">
                 <span className="text-muted line-through">{formatInr(nonStudentPrice.regular)}</span>{" "}
                 <span className="text-sm font-semibold text-forest">{formatInr(nonStudentPrice.offer)}</span>{" "}
                 per non-student.
@@ -290,10 +290,10 @@ export function OfferEnquiryForm({
               <span className={fieldLabelClass}>Trip details (optional)</span>
               <textarea
                 name="message"
-                rows={isHero ? 2 : 4}
+                rows={2}
                 maxLength={400}
                 placeholder="Hotel preference, nights, and anything we should know."
-                className={`${inputClass} ${isHero ? "min-h-14 resize-none" : "min-h-20 resize-y sm:min-h-36"}`}
+                className={`${inputClass} ${isHero ? "min-h-14 resize-none" : "min-h-12 resize-none sm:min-h-36 sm:resize-y"}`}
               />
             </label>
           </div>
@@ -318,12 +318,12 @@ export function OfferEnquiryForm({
             type="submit"
             disabled={status === "sending"}
             className={`inline-flex w-full items-center justify-center bg-forest font-semibold text-white transition hover:bg-pine disabled:cursor-not-allowed disabled:opacity-60 ${
-              isHero ? "mt-3 rounded-lg px-3 py-2.5 text-sm" : "mt-4 rounded-xl px-4 py-3 text-[15px] sm:mt-5 sm:py-3.5"
+              isHero ? "mt-3 rounded-lg px-3 py-2.5 text-sm" : "mt-2.5 rounded-lg px-4 py-2.5 text-sm sm:mt-5 sm:rounded-xl sm:py-3.5 sm:text-[15px]"
             }`}
           >
             {status === "sending" ? "Sending..." : "Send enquiry"}
           </button>
-          <p className={isHero ? "mt-1.5 text-[11px] leading-snug text-[#6d8278]" : "mt-2 text-xs leading-snug text-[#6d8278] sm:mt-3 sm:leading-relaxed"}>
+          <p className={isHero ? "mt-1.5 text-[11px] leading-snug text-[#6d8278]" : "mt-1.5 text-[11px] leading-snug text-[#6d8278] sm:mt-3 sm:text-xs sm:leading-relaxed"}>
             Your details are used only to reply to this enquiry.
           </p>
         </form>
