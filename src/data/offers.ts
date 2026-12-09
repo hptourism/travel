@@ -53,7 +53,7 @@ export const newYearManaliOffer: GroupOffer = {
   summary:
     "Delhi to Manali by traveller for New Year, with Sissu and Atal Tunnel on the way in. Two nights in a 3/4-star hotel. College ID is mandatory for the student rate.",
   description:
-    "A fixed group departure from Delhi. You travel by traveller, stay two nights in a 3/4-star hotel, and the route into Manali goes through Atal Tunnel with a stop at Sissu. The New Year price is ₹4,500 per student and ₹5,500 per non-student. The regular price is ₹6,500 per student and ₹7,500 per non-student. College ID is mandatory for the student rate — carry it on the trip.",
+    "A fixed group departure from Delhi. You travel by traveller, stay two nights in a 3/4-star hotel, and the route into Manali goes through Atal Tunnel with a stop at Sissu. The New Year price is ₹5,500 per student and ₹6,500 per non-student. The regular price is ₹6,500 per student and ₹7,500 per non-student. College ID is mandatory for the student rate — carry it on the trip.",
   image: {
     src: "/offers/new-year-manali.jpg",
     alt: "Friends around a bonfire above Manali at night, with snow peaks and town lights behind them",
@@ -91,7 +91,7 @@ export const newYearManaliOffer: GroupOffer = {
       id: "student",
       label: "Student",
       regular: 6500,
-      offer: 4500,
+      offer: 5500,
       unit: "per student",
       note: "College ID mandatory",
     },
@@ -99,7 +99,7 @@ export const newYearManaliOffer: GroupOffer = {
       id: "general",
       label: "Non-student",
       regular: 7500,
-      offer: 5500,
+      offer: 6500,
       unit: "per non-student",
     },
   ],
@@ -154,7 +154,7 @@ export const newYearManaliOffer: GroupOffer = {
   ],
   notes: [
     "College ID is mandatory for every traveller on the student rate. Carry the ID you booked with.",
-    "The regular price is ₹6,500 per student and ₹7,500 per non-student. This New Year departure is ₹4,500 per student and ₹5,500 per non-student.",
+    "The regular price is ₹6,500 per student and ₹7,500 per non-student. This New Year departure is ₹5,500 per student and ₹6,500 per non-student.",
     "Prices are per person for this fixed 30 Dec 2026 – 3 Jan 2027 departure.",
     "Time at Sissu, Atal Tunnel, Solang, Snow Point, Kasol and Manikaran depends on weather, traffic and local conditions.",
     "Monument tickets, adventure activities and meals other than the 2 breakfasts and 2 dinners are extra.",
