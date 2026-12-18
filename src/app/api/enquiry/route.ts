@@ -1,4 +1,5 @@
 import { after, NextResponse } from "next/server";
+import { sendCrmLead } from "@/lib/crm-leads";
 import { saveEnquiry } from "@/lib/enquiries";
 import { sendPushover } from "@/lib/pushover";
 
@@ -131,6 +132,18 @@ export async function POST(request: Request) {
       await saveEnquiry(enquiry);
     } catch (error) {
       console.error("Enquiry could not be stored.", error);
+    }
+
+    try {
+      await sendCrmLead({
+        name,
+        phone,
+        email,
+        enquirySource: source,
+        packageName,
+      });
+    } catch (error) {
+      console.error("CRM lead ingest failed.", error);
     }
   });
 
